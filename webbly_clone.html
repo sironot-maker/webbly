@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webbly - Never Miss a Call or Message Again</title>
+    <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+    <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1a1a2e;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #f8f9fc;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .cta-button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .cta-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 180px 40px 120px;
+            background: #f8f9fc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            animation: slideUp 0.8s ease forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #6b7280;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            animation: slideUp 0.8s ease forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: slideUp 0.8s ease forwards;
+            animation-delay: 0.7s;
+            opacity: 0;
+        }
+
+        .secondary-button {
+            background: white;
+            color: #1a1a2e;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .secondary-button:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 100px 60px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 80px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .feature-card.visible {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #dbeafe;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 28px;
+        }
+
+        .feature-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+        }
+
+        .feature-description {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Core Features Section */
+        .core-features {
+            padding: 100px 60px;
+            background: #f8f9fc;
+        }
+
+        .features-list {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 24px;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .feature-item.visible {
+            animation: slideInLeft 0.6s ease forwards;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .feature-item-icon {
+            width: 56px;
+            height: 56px;
+            background: #dbeafe;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 24px;
+        }
+
+        .feature-item-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .feature-item-content p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 60px;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 36px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .testimonial-card.visible {
+            animation: scaleIn 0.5s ease forwards;
+        }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stars {
+            color: #2563eb;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            font-size: 17px;
+            color: #1a1a2e;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            font-weight: 500;
+        }
+
+        .testimonial-author {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose {
+            padding: 100px 60px;
+            background: #f8f9fc;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefit-item {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .benefit-item.visible {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+        }
+
+        .benefit-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+        }
+
+        .benefit-description {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 60px;
+            background: #f8f9fc;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 32px;
+        }
+
+        .contact-info {
+            margin-top: 32px;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .contact-info a {
+            color: #2563eb;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+
+        /* Detail Page */
+        .detail-page {
+            padding: 120px 60px 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #6b7280;
+            text-decoration: none;
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+
+        .back-link:hover {
+            color: #2563eb;
+        }
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .detail-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 32px;
+        }
+
+        .detail-text p {
+            font-size: 17px;
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .detail-image {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .detail-cta {
+            margin-top: 40px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 60px 40px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .footer-contact {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .footer-contact a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 24px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+
+            .footer-contact {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Webbly</div>
+        <button class="cta-button" onclick="openCalendar()">Request a Call</button>
+    </header>
+
+    <section class="hero">
+        <h1>Never Miss a Call<br>or Message Again</h1>
+        <p>A complete communication system that handles calls, texts, follow-ups, and scheduling — so your business runs smoothly.</p>
+        <div class="hero-buttons">
+            <button class="cta-button" onclick="openCalendar()">Request a Call</button>
+            <a href="#how-it-works" class="secondary-button">See How it Works</a>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Simple, seamless communication that works around the clock</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">Instant Response</h3>
+                <p class="feature-description">Instantly responds to incoming calls and messages</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3 class="feature-title">Smart Follow-ups</h3>
+                <p class="feature-description">Follows up automatically on missed calls and inquiries</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3 class="feature-title">Easy Scheduling</h3>
+                <p class="feature-description">Schedules appointments based on your availability</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3 class="feature-title">Quote Collection</h3>
+                <p class="feature-description">Collects customer details for quotes and estimates</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="core-features">
+        <h2 class="section-title">Core Features</h2>
+        <p class="section-subtitle">Everything you need to manage customer communications</p>
+        <div class="features-list">
+            <div class="feature-item">
+                <div class="feature-item-icon">📱</div>
+                <div class="feature-item-content">
+                    <h3>Call & Text Handling</h3>
+                    <p>Manage calls and texts in one unified system</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-icon">💬</div>
+                <div class="feature-item-content">
+                    <h3>Smart Follow-ups</h3>
+                    <p>Increase response rates with intelligent follow-ups</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-icon">📅</div>
+                <div class="feature-item-content">
+                    <h3>Appointment Scheduling</h3>
+                    <p>Seamlessly integrate with your calendar</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-icon">✅</div>
+                <div class="feature-item-content">
+                    <h3>Quote & Estimate Intake</h3>
+                    <p>Capture all the details you need for accurate quotes</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-icon">🕐</div>
+                <div class="feature-item-content">
+                    <h3>Business Hours Awareness</h3>
+                    <p>Respects your schedule and availability</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-icon">→</div>
+                <div class="feature-item-content">
+                    <h3>Professional Experience</h3>
+                    <p>Deliver a polished customer experience every time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">Trusted by Businesses</h2>
+        <p class="section-subtitle">See what our clients have to say</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">"This system saved us hours every week and helped us respond to every lead."</p>
+                <p class="testimonial-author">Service Business Owner</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">"We stopped missing calls and cut down on manual follow-ups immediately."</p>
+                <p class="testimonial-author">Local Contractor</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">"It paid for itself by saving time and capturing more opportunities."</p>
+                <p class="testimonial-author">Small Business Owner</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose">
+        <h2 class="section-title">Why Businesses Choose Us</h2>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">✓</div>
+                <h3 class="benefit-title">Saves Time</h3>
+                <p class="benefit-description">Automate repetitive communication tasks</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">✓</div>
+                <h3 class="benefit-title">Reduces Missed Opportunities</h3>
+                <p class="benefit-description">Never let a lead slip through the cracks</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">✓</div>
+                <h3 class="benefit-title">Improves Response Speed</h3>
+                <p class="benefit-description">Respond to inquiries in seconds, not hours</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">✓</div>
+                <h3 class="benefit-title">Professional Experience</h3>
+                <p class="benefit-description">Create a polished impression every time</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Built to Support Your Business, 24/7</h2>
+        <button class="cta-button" onclick="openCalendar()">Book a Call</button>
+        <div class="contact-info">
+            <p>Have questions before booking?</p>
+            <a href="mailto:webblyinfo@gmail.com">webblyinfo@gmail.com</a>
+            •
+            <a href="tel:613-482-4061">Text: 613-482-4061</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Webbly</h3>
+                <p>Reliable communication for growing businesses</p>
+            </div>
+            <div class="footer-contact">
+                <a href="mailto:webblyinfo@gmail.com">webblyinfo@gmail.com</a>
+                <a href="tel:613-482-4061">Text: 613-482-4061</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Open Google Calendar in new window
+        function openCalendar() {
+            window.open('https://calendar.google.com/calendar/appointments/schedules/AcZssZ2psCT-knZy-f73tZqGmOiq5xvcGDdliJkm7JuhjnH1ssPiuGJ-PYRkR23eFym73WHL9xR_WQ0P?gv=true', '_blank', 'width=800,height=900');
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.feature-card, .feature-item, .testimonial-card, .benefit-item');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
